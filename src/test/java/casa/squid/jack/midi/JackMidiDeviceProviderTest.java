@@ -28,7 +28,7 @@ public class JackMidiDeviceProviderTest {
         
         // If JACK isn't running, we get empty array
         // Check for initialization error
-        Throwable error = provider.getInitializationError();
+        Throwable error = JackMidiDeviceProvider.getInitializationError();
         if (error != null) {
             System.out.println("JACK not available: " + error.getMessage());
             return; // Skip test
@@ -73,7 +73,7 @@ public class JackMidiDeviceProviderTest {
         JackMidiDeviceProvider provider = new JackMidiDeviceProvider();
         MidiDevice.Info[] infos = provider.getDeviceInfo();
         
-        if (provider.getInitializationError() != null) {
+        if (JackMidiDeviceProvider.getInitializationError() != null) {
             System.out.println("Skipping - JACK not available");
             return;
         }
@@ -119,7 +119,7 @@ public class JackMidiDeviceProviderTest {
         JackMidiDeviceProvider provider = new JackMidiDeviceProvider();
         MidiDevice.Info[] infos = provider.getDeviceInfo();
         
-        if (provider.getInitializationError() != null) {
+        if (JackMidiDeviceProvider.getInitializationError() != null) {
             System.out.println("Skipping - JACK not available");
             return;
         }
@@ -160,7 +160,7 @@ public class JackMidiDeviceProviderTest {
         JackMidiDeviceProvider provider = new JackMidiDeviceProvider();
         MidiDevice.Info[] infos = provider.getDeviceInfo();
         
-        if (provider.getInitializationError() != null) {
+        if (JackMidiDeviceProvider.getInitializationError() != null) {
             System.out.println("Skipping - JACK not available");
             return;
         }
@@ -196,7 +196,7 @@ public class JackMidiDeviceProviderTest {
         JackMidiDeviceProvider provider = new JackMidiDeviceProvider();
         MidiDevice.Info[] infos = provider.getDeviceInfo();
         
-        if (provider.getInitializationError() != null) {
+        if (JackMidiDeviceProvider.getInitializationError() != null) {
             System.out.println("Skipping - JACK not available");
             return;
         }
@@ -232,7 +232,7 @@ public class JackMidiDeviceProviderTest {
         JackMidiDeviceProvider provider = new JackMidiDeviceProvider();
         MidiDevice.Info[] infos = provider.getDeviceInfo();
         
-        if (provider.getInitializationError() != null) {
+        if (JackMidiDeviceProvider.getInitializationError() != null) {
             System.out.println("Skipping - JACK not available");
             return;
         }
