@@ -11,6 +11,19 @@
 
     <name>JACK MIDI SPI</name>
     <description>javax.sound.midi SPI implementation backed by JACK Audio Connection Kit</description>
+    <url>https://github.com/squidcasa/jack-jni</url>
+    <inceptionYear>2026</inceptionYear>
+    <organization>
+      <name>Squid Casa</name>
+      <url>https://squid.casa</url>
+    </organization>
+
+    <licenses>
+      <license>
+        <name>LGPL 3.0</name>
+        <url>https://www.gnu.org/licenses/lgpl-3.0.txt</url>
+      </license>
+    </licenses>
 
     <properties>
         <maven.compiler.source>11</maven.compiler.source>
@@ -51,4 +64,18 @@
             </plugin>
         </plugins>
     </build>
+    
+    <repositories>
+      <repository>
+        <id>clojars</id>
+        <url>https://repo.clojars.org/</url>
+      </repository>
+    </repositories>
+    <distributionManagement>
+      <repository>
+        <id>clojars</id>
+        <name>Clojars repository</name>
+        <url>https://clojars.org/repo</url>
+      </repository>
+    </distributionManagement>
 </project>

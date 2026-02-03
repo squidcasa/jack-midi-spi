@@ -25,14 +25,14 @@ import org.jaudiolibs.jnajack.JackPort;
 final class JackMidiOutDevice extends JackMidiDevice {
 
     private final List<JackMidiReceiver> receivers = new CopyOnWriteArrayList<>();
-    
+
     // Ring buffer for thread-safe message passing from Receiver to process callback
     // Using a simple array-based queue with volatile indices
-    private static final int QUEUE_SIZE = 1024;
+    private static final int QUEUE_SIZE = 16384;
     private final QueuedMessage[] messageQueue = new QueuedMessage[QUEUE_SIZE];
     private volatile int writeIndex = 0;
     private volatile int readIndex = 0;
-    
+
     // Pre-allocated ByteBuffer for realtime-safe writing
     private final ByteBuffer writeBuffer = ByteBuffer.allocateDirect(256);
 
@@ -101,7 +101,7 @@ final class JackMidiOutDevice extends JackMidiDevice {
             // Queue full - drop message
             return;
         }
-        
+
         QueuedMessage qm = messageQueue[writeIndex];
         byte[] data = message.getMessage();
         qm.set(data, data.length, timestamp);
@@ -123,14 +123,14 @@ final class JackMidiOutDevice extends JackMidiDevice {
             // spread events across the buffer
             while (readIndex != writeIndex) {
                 QueuedMessage qm = messageQueue[readIndex];
-                
+
                 if (qm.length > 0 && qm.length <= writeBuffer.capacity()) {
                     writeBuffer.clear();
                     writeBuffer.put(qm.data, 0, qm.length);
                     writeBuffer.flip();
                     JackMidi.eventWrite(port, 0, writeBuffer, qm.length);
                 }
-                
+
                 readIndex = (readIndex + 1) % QUEUE_SIZE;
             }
         } catch (JackException e) {

@@ -24,7 +24,7 @@ import org.jaudiolibs.jnajack.JackStatus;
  * <p>
  * System properties:
  * <ul>
- *   <li>{@code casa.squid.jack.midi.client.name} - JACK client name (default: "Java")</li>
+ *   <li>{@code casa.squid.jack.midi.client.name} - JACK client name (default: "java-jack")</li>
  *   <li>{@code casa.squid.jack.midi.inputs} - Number of MIDI input ports (default: 1)</li>
  *   <li>{@code casa.squid.jack.midi.outputs} - Number of MIDI output ports (default: 1)</li>
  * </ul>
@@ -35,7 +35,7 @@ public final class JackMidiDeviceProvider extends MidiDeviceProvider {
     public static final String PROP_NUM_INPUTS = "casa.squid.jack.midi.inputs";
     public static final String PROP_NUM_OUTPUTS = "casa.squid.jack.midi.outputs";
 
-    private static final String DEFAULT_CLIENT_NAME = "Java";
+    private static final String DEFAULT_CLIENT_NAME = "java-jack";
     private static final int DEFAULT_NUM_INPUTS = 1;
     private static final int DEFAULT_NUM_OUTPUTS = 1;
 
@@ -67,8 +67,8 @@ public final class JackMidiDeviceProvider extends MidiDeviceProvider {
 
                 Jack jack = Jack.getInstance();
                 EnumSet<JackStatus> status = EnumSet.noneOf(JackStatus.class);
-                jackClient = jack.openClient(clientName, 
-                    EnumSet.of(JackOptions.JackNoStartServer), status);
+                jackClient = jack.openClient(clientName,
+                                             EnumSet.of(JackOptions.JackNoStartServer), status);
 
                 String actualClientName = jackClient.getName();
 
@@ -77,24 +77,24 @@ public final class JackMidiDeviceProvider extends MidiDeviceProvider {
 
                 // Create input ports (JACK input = we receive MIDI = Transmitter)
                 for (int i = 0; i < numInputs; i++) {
-                    String portName = "in " + (i + 1);
-                    JackPort port = jackClient.registerPort(portName, 
-                        JackPortType.MIDI, JackPortFlags.JackPortIsInput);
-                    
+                    String portName = "in" + (i + 1);
+                    JackPort port = jackClient.registerPort(portName,
+                                                            JackPortType.MIDI, JackPortFlags.JackPortIsInput);
+
                     JackMidiInDevice device = new JackMidiInDevice(
-                        actualClientName, portName, port, i);
+                                                                   actualClientName, portName, port, i);
                     infos.add(device.getDeviceInfo());
                     devs.add(device);
                 }
 
                 // Create output ports (JACK output = we send MIDI = Receiver)
                 for (int i = 0; i < numOutputs; i++) {
-                    String portName = "out " + (i + 1);
-                    JackPort port = jackClient.registerPort(portName, 
-                        JackPortType.MIDI, JackPortFlags.JackPortIsOutput);
-                    
+                    String portName = "out" + (i + 1);
+                    JackPort port = jackClient.registerPort(portName,
+                                                            JackPortType.MIDI, JackPortFlags.JackPortIsOutput);
+
                     JackMidiOutDevice device = new JackMidiOutDevice(
-                        actualClientName, portName, port, i);
+                                                                     actualClientName, portName, port, i);
                     infos.add(device.getDeviceInfo());
                     devs.add(device);
                 }
@@ -102,17 +102,17 @@ public final class JackMidiDeviceProvider extends MidiDeviceProvider {
                 // Set up the process callback to handle all ports
                 JackMidiDevice[] deviceArray = devs.toArray(new JackMidiDevice[0]);
                 jackClient.setProcessCallback((client, nframes) -> {
-                    for (JackMidiDevice dev : deviceArray) {
-                        dev.process(nframes);
-                    }
-                    return true;
-                });
+                        for (JackMidiDevice dev : deviceArray) {
+                            dev.process(nframes);
+                        }
+                        return true;
+                    });
 
                 jackClient.onShutdown(client -> {
-                    for (JackMidiDevice dev : deviceArray) {
-                        dev.jackShutdown();
-                    }
-                });
+                        for (JackMidiDevice dev : deviceArray) {
+                            dev.jackShutdown();
+                        }
+                    });
 
                 jackClient.activate();
 
@@ -153,7 +153,7 @@ public final class JackMidiDeviceProvider extends MidiDeviceProvider {
 
         MidiDevice.Info[] infos = deviceInfos;
         JackMidiDevice[] devs = devices;
-        
+
         if (infos != null && devs != null) {
             for (int i = 0; i < infos.length; i++) {
                 if (infos[i].equals(info)) {
@@ -163,7 +163,7 @@ public final class JackMidiDeviceProvider extends MidiDeviceProvider {
         }
 
         throw new IllegalArgumentException(
-            String.format("MidiDevice %s not supported by this provider", info));
+                                           String.format("MidiDevice %s not supported by this provider", info));
     }
 
     /**
